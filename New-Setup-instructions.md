@@ -1,6 +1,6 @@
 # Setup development environment on Ubuntu
 
-*Tested on Ubuntu 24.04 LTS (Current latest version)*
+*Tested on Ubuntu 20.04 LTS (Focal Fossa)*
 
 These instructions will setup a complete development environment for Transition on a new installation of Ubuntu (like a virtual machine). Some of these instructions are not necessary to simply run the application.
 
@@ -111,20 +111,12 @@ sudo make install
 
 ## Install and setup node and yarn
 ```
-curl -sL https://deb.nodesource.com/setup_13.x | sudo bash -
+curl -sL https://deb.nodesource.com/setup_22.x | sudo bash -
 sudo apt-get install -y nodejs
 curl -sL https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
 echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
 sudo apt-get update && sudo apt-get install yarn
 ```
-
-## Download and prepare the road network
-```
-yarn node --max-old-space-size=4096 packages/chaire-lib-backend/lib/scripts/osrm/downloadOsmNetworkData.task.js --polygon-file examples/polygon_rtl_area.geojson
-
-yarn node --max-old-space-size=4096 packages/chaire-lib-backend/lib/scripts/osrm/prepareOsmNetworkData.task.js
-```
-
 
 ## Install Transition
 ```
@@ -134,10 +126,12 @@ cp .env.example .env
 cp ~/sources/transition/examples/config.js config.js
 mkdir runtime
 ```
-### Configure the .env file
+
+### Configure the .env file in the Transition directory
 * Change `PG_CONNECTION_STRING_PREFIX=postgres://postgres:@localhost:5432/` to `PG_CONNECTION_STRING_PREFIX=postgres://postgres:YOUR_POSTGRES_PASSWORD@localhost:5432/`
 * Change `EXPRESS_SESSION_SECRET_KEY` to a random string with no space
 * Change `PROJECT_CONFIG` to point to your project's configuration file. The default is an example configuration file that can be copied and configured for your own need.
+
 
 ### Get a Mapbox access token
 * Go to [Mapbox](http://mapbox.com) and sign up
@@ -154,11 +148,20 @@ yarn setup
 yarn migrate
 yarn create-user
 ```
-
 When creating a user, enter an email address just in case bro  
+
+
+### Download and prepare the road network
+```
+yarn node --max-old-space-size=4096 packages/chaire-lib-backend/lib/scripts/osrm/downloadOsmNetworkData.task.js --polygon-file examples/polygon_rtl_area.geojson
+
+yarn node --max-old-space-size=4096 packages/chaire-lib-backend/lib/scripts/osrm/prepareOsmNetworkData.task.js
+```
 For the transport mode, choose walk, driving, bus-urban.
 
-* In a new shell: `yarn start`
+
 * In a new shell: `yarn compile:dev` or `yarn compile`
 * In a new shell: `yarn build:dev` or `yarn build:prod`
 * In a new shell: `yarn start:json2capnp -- 2000 /absolute/path/to/cache/file`
+* In a new shell: `yarn start`
+setupDevelopmen
